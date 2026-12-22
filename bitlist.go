@@ -298,6 +298,9 @@ func (b Bitlist) Not() Bitlist {
 
 // BitIndices returns the list of indices that are set to 1.
 func (b Bitlist) BitIndices() []int {
+	if b.Len() == 0 {
+		return []int{}
+	}
 	indices := make([]int, 0, b.Count())
 	for i, bt := range b {
 		if i == len(b)-1 {
