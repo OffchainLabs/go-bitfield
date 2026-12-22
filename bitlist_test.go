@@ -1081,3 +1081,14 @@ func TestBitlist_BitIndices(t *testing.T) {
 		}
 	}
 }
+
+func TestBitlist_BitIndicesZeroLen(t *testing.T) {
+	// Malformed bitlist whose trailing byte is 0x00 has Len() == 0.
+	b := Bitlist{0xff, 0x00}
+	if b.Len() != 0 {
+		t.Fatalf("expected Len() == 0, got %d", b.Len())
+	}
+	if got := b.BitIndices(); len(got) != 0 {
+		t.Fatalf("expected empty BitIndices() for zero-length bitlist, got %v", got)
+	}
+}
